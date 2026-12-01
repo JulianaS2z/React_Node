@@ -1,1 +1,6 @@
-export interface Usuario {}
+export interface Usuario {
+  id?: string | number;
+  nome: string;
+  email: string;
+  telefone?: string;
+}

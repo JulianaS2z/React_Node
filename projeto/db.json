@@ -1,0 +1,34 @@
+{
+  "usuarios": [
+    {
+      "nome": "Jhon Figueiras",
+      "email": "jhon.figueiras@example.com",
+      "telefone": "71 999123124",
+      "id": "tvUAoAvPfmQ"
+    },
+    {
+      "nome": "Mariana Costa",
+      "email": "mariana.costa@example.com",
+      "telefone": "71 912312455",
+      "id": "IhtiL1IIUhI"
+    },
+    {
+      "nome": "Lucas Oliveira",
+      "email": "lucas.oliveira@example.com",
+      "telefone": "71 987654246",
+      "id": "Rf1vdgMNINc"
+    },
+    {
+      "nome": "Fernanda Santos",
+      "email": "fernanda.santos@example.com",
+      "telefone": "71 9321654666",
+      "id": "10NnhX6Ta9w"
+    },
+    {
+      "nome": "Juliana.simao",
+      "email": "juju@gmail.com",
+      "id": "XwnK8bW2mNA"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
