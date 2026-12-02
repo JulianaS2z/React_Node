@@ -1,24 +1,44 @@
 <section>
-  <h2>Cadastrar Usuário</h2>
-
+  <h2>Cadastrar usuário</h2>
   <form (ngSubmit)="cadastrarUsuario()">
-    <label for="nome">Nome:</label>
-    <input type="text" id="nome" [(ngModel)]="nome" name="nome" required>
+    <label for="nome">Nome</label>
+    <input
+      id="nome"
+      type="text"
+      [ngModel]="nome()"
+      (ngModelChange)="nome.set($event)"
+      name="nome"
+      required
+    />
 
-    <label for="email">Email:</label>
-    <input type="email" id="email" [(ngModel)]="email" name="email" required>
+    <label for="email">E-mail</label>
+    <input
+      id="email"
+      type="email"
+      [ngModel]="email()"
+      (ngModelChange)="email.set($event)"
+      name="email"
+      required
+    />
 
-    <label for="telefone">Telefone:</label>
-    <input type="tel" id="telefone" [(ngModel)]="telefone" name="telefone">
+    <label for="telefone">Telefone</label>
+    <input
+      id="telefone"
+      type="tel"
+      [ngModel]="telefone()"
+      (ngModelChange)="telefone.set($event)"
+      name="telefone"
+      required
+    />
 
-    <button type="submit">Cadastrar</button>
+    <button type="submit">Cadastrar usuário</button>
   </form>
 
   @if (mensagem()) {
-    <p>{{ mensagem() }}</p>
+    <p class="mensagem sucesso" role="status">{{ mensagem() }}</p>
   }
 
   @if (erro()) {
-    <p>{{ erro() }}</p>
+    <p class="mensagem erro" role="alert">{{ erro() }}</p>
   }
 </section>

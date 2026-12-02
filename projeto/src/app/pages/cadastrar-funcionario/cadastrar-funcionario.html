@@ -1,0 +1,74 @@
+<section>
+  <h2>Cadastrar funcionário</h2>
+  <form (ngSubmit)="cadastrarFuncionario()">
+    <label for="nome-funcionario">Nome</label>
+    <input
+      id="nome-funcionario"
+      type="text"
+      [ngModel]="nome()"
+      (ngModelChange)="nome.set($event)"
+      name="nome"
+      required
+    />
+
+    <label for="email-funcionario">E-mail</label>
+    <input
+      id="email-funcionario"
+      type="email"
+      [ngModel]="email()"
+      (ngModelChange)="email.set($event)"
+      name="email"
+      required
+    />
+
+    <label for="cpf">CPF</label>
+    <input
+      id="cpf"
+      type="text"
+      [ngModel]="cpf()"
+      (ngModelChange)="cpf.set($event)"
+      name="cpf"
+      required
+    />
+
+    <label for="setor">Setor</label>
+    <input
+      id="setor"
+      type="text"
+      [ngModel]="setor()"
+      (ngModelChange)="setor.set($event)"
+      name="setor"
+      required
+    />
+
+    <label for="cargo">Cargo</label>
+    <input
+      id="cargo"
+      type="text"
+      [ngModel]="cargo()"
+      (ngModelChange)="cargo.set($event)"
+      name="cargo"
+      required
+    />
+
+    <label for="endereco">Endereço</label>
+    <input
+      id="endereco"
+      type="text"
+      [ngModel]="endereco()"
+      (ngModelChange)="endereco.set($event)"
+      name="endereco"
+      required
+    />
+
+    <button type="submit">Cadastrar funcionário</button>
+  </form>
+
+  @if (mensagem()) {
+    <p class="mensagem sucesso" role="status">{{ mensagem() }}</p>
+  }
+
+  @if (erro()) {
+    <p class="mensagem erro" role="alert">{{ erro() }}</p>
+  }
+</section>

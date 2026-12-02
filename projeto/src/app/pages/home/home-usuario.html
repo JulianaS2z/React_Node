@@ -1,25 +1,20 @@
 <section>
-    <h2>Gestão de Usuários</h2>
-    <p> Bem-vindo ao sistema de gestão de usuários do SENAI - Bahia</p>
-    <form (ngSubmit)="adicionarUsuario()">
-        <label for="nome">Nome:</label>
-        <input type="text" id="nome" [(ngModel)]="nome" name="nome" required>
+  <h2>Usuários cadastrados</h2>
+  <p class="descricao">Confira os usuários registrados no sistema.</p>
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" [(ngModel)]="email" name="email" required>
-
-        <button type="submit">Adicionar</button>
-    </form>
-
-    <h2>Usuários Cadastrados</h2>
-
-    @for (usuario of usuarios; track usuario) {
-        <div class="usuario-card">
-            <p><strong>Nome:</strong> {{ usuario.nome }}</p>
-            <p><strong>Email:</strong> {{ usuario.email }}</p>
-            <button type="button" (click)="excluirUsuario(usuario)">Excluir</button>
-        </div>
+  @if (carregando()) {
+    <p class="estado" role="status">Carregando usuários...</p>
+  } @else if (erro()) {
+    <p class="mensagem erro" role="alert">{{ erro() }}</p>
+  } @else {
+    @for (usuario of usuarios(); track usuario.id ?? usuario.email) {
+      <article class="usuario-card">
+        <p><strong>Nome:</strong> {{ usuario.nome }}</p>
+        <p><strong>E-mail:</strong> {{ usuario.email }}</p>
+        <p><strong>Telefone:</strong> {{ usuario.telefone || 'Não informado' }}</p>
+      </article>
     } @empty {
-        <p>Nenhum usuário cadastrado.</p>
+      <p class="estado">Nenhum usuário cadastrado.</p>
     }
+  }
 </section>

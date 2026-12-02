@@ -10,12 +10,12 @@ import { UsuarioService } from '../../services/usuario.service';
   styleUrl: './cadastar.css',
 })
 export class Cadastar {
-  private usuarioService = inject(UsuarioService);
+  private readonly usuarioService = inject(UsuarioService);
 
   nome = signal('');
   email = signal('');
   telefone = signal('');
-  
+
   mensagem = signal('');
   erro = signal('');
 
@@ -38,7 +38,7 @@ export class Cadastar {
       },
       error: () => {
         this.erro.set('Erro ao cadastrar usuário. Por favor, tente novamente.');
-      }
+      },
     });
   }
 }

@@ -8,7 +8,7 @@ import { Usuario } from '../models/usuario';
 })
 export class UsuarioService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3001/usuarios';
+  private apiUrl = 'http://localhost:8080/usuarios';
 
   // GET - para listar todos
   listar(): Observable<Usuario[]> {
@@ -18,9 +18,5 @@ export class UsuarioService {
   // POST - para cadastrar um novo usuário
   cadastrar(usuario: Usuario): Observable<Usuario> {
     return this.http.post<Usuario>(this.apiUrl, usuario);
-  }
-
-  excluir(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

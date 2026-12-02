@@ -1,0 +1,23 @@
+<section>
+  <h2>Funcionários cadastrados</h2>
+  <p class="descricao">Confira os funcionários registrados no sistema.</p>
+
+  @if (carregando()) {
+    <p class="estado" role="status">Carregando funcionários...</p>
+  } @else if (erro()) {
+    <p class="mensagem erro" role="alert">{{ erro() }}</p>
+  } @else {
+    @for (funcionario of funcionarios(); track funcionario.id ?? funcionario.email) {
+      <article class="usuario-card">
+        <p><strong>Nome:</strong> {{ funcionario.nome }}</p>
+        <p><strong>E-mail:</strong> {{ funcionario.email }}</p>
+        <p><strong>CPF:</strong> {{ funcionario.cpf }}</p>
+        <p><strong>Setor:</strong> {{ funcionario.setor }}</p>
+        <p><strong>Cargo:</strong> {{ funcionario.cargo }}</p>
+        <p><strong>Endereço:</strong> {{ funcionario.endereco }}</p>
+      </article>
+    } @empty {
+      <p class="estado">Nenhum funcionário cadastrado.</p>
+    }
+  }
+</section>

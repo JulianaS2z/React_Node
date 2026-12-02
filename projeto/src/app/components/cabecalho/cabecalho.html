@@ -1,8 +1,27 @@
 <header>
-    <a routerLink="/"> Gestão SENAI</a>
+  <a class="titulo" routerLink="/">Gestão SENAI</a>
 
-    <nav>
-        <a routerLink="/lista-usuarios" routerLinkActive="active">Usuários</a>
-        <a routerLink="/cadastrar" routerLinkActive="active">Cadastrar</a>
-    </nav>
+  <nav aria-label="Navegação principal">
+    <a
+      routerLink="/lista-usuarios"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Usuários</a
+    >
+    <a routerLink="/cadastrar" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Cadastrar Usuário</a
+    >
+    <a
+      routerLink="/lista-funcionarios"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Funcionários</a
+    >
+    <a
+      routerLink="/cadastrar-funcionario"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Cadastrar Funcionário</a
+    >
+  </nav>
 </header>
