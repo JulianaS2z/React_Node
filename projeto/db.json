@@ -28,6 +28,17 @@
       "nome": "Juliana.simao",
       "email": "juju@gmail.com",
       "id": "XwnK8bW2mNA"
+    },
+    {
+      "nome": "jujubis",
+      "email": "jujubis@gmail.com",
+      "telefone": "71 9999-9999",
+      "id": "_Ahjcu3bTIg"
+    },
+    {
+      "nome": "jujubis",
+      "email": "jujubis@gmail.com",
+      "id": "JhCuaPz8uRc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
